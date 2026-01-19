@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sahina Khatri</title>
+<link rel="stylesheet" href="layout.css">
+
+    <style>
+      body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f7f2eb;
+}
+        .profile {
+            text-align: center;
+            width: 300px;
+        }
+
+        .profile img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid #6a35ff;
+            object-fit: cover;
+        }
+
+        .profile h1 {
+            font-size: 28px;
+            margin: 15px 0 5px;
+            font-family: Georgia, serif;
+        }
+
+        .profile p {
+            font-size: 16px;
+            color: #555;
+        }
+        .box {
+    background-color: #e8b7f7;
+    padding: 25px 35px;
+    border-radius: 25px;
+}
+#datetime {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+    transition: opacity 0.3s ease;
+}
+
+     .box {
+            background-color: #e8b7f7;
+            padding: 20px 30px;
+            border-radius: 25px;
+        }
+
+        .box h3 {
+            margin-top: 0;
+            font-family: Georgia, serif;
+        }
+
+        .box ol,
+        .box ul {
+            margin: 10px 0 0 20px;
+        }
+
+        .box a {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: #1a4fb3;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .box a:hover {
+            background-color: #6a35ff;
+        }
+        .separator {
+    width: 100%;
+    height: 2px;
+    background-color: #999;
+    margin: 15px 0;
+}
+
+
+.table-section h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th, td {
+    border: 1px solid #999;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #e8b7f7;
+}
+
+tr:nth-child(even) {
+    background-color: #f5e3fb;
+}
+
+    </style>
+</head>
+
+<body>
+
+
+    <div class="container">
+
+
+    <div class="profile">
+        <img src="Sahina.jpeg" alt="Sahina Khatri">
+        <h1 style="color: #6a35ff;">Sahina Khatri</h1>
+
+        <p>
+           <b> Namaste,</b><br>
+I’m Sahina Khatri, a dedicated IT professional currently pursuing my Bachelor’s in Information Communication Technology at Birendra Multiple Campus, Chitwan. With a strong foundation built through my Diploma in Information Technology and hands-on experience at Chitwan Medical College, I specialize in IT management, networking, and system troubleshooting.
+        <p id="datetime"></p>
+    </div>
+
+   <div class="info">
+
+    <div class="box">
+        <h3>Hobbies:</h3>
+        <ol>
+            <li>Exploring new ideas and experiences</li>
+            <li>Dance and performing arts</li>
+            <li>Music appreciation and discovery</li>
+            <li>Enjoying nature and outdoor activities</li>
+        </ol>
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="box">
+        <h3>Skills:</h3>
+        <ul>
+            <li>IT Troubleshooting & System Management</li>
+            <li>Basic Networking and Infrastructure</li>
+            <li>Team Collaboration & Communication</li>
+            <li>Problem Solving & Critical Thinking</li>
+        </ul>
+    </div>
+
+ <div class="separator"></div>
+
+    <div class="box">
+        <h3>This is my current favorite website:</h3>
+        <a href="https://www.binghatti.com/" target="_blank">Visit Binghatti</a>
+    </div>
+
+    <div class="separator"></div>
+
+</div>
+
+
+        
+
+    </div>
+</div>
+
+<div class="table-section">
+
+    <h2>Education Details</h2>
+
+    <table>
+        <tr>
+            <th>Education Level</th>
+            <th>Institution Name</th>
+            <th>Year</th>
+        </tr>
+
+        <tr>
+            <td>SEE</td>
+            <td>Narayani Model Secondary School</td>
+            <td>2076</td>
+        </tr>
+
+        <tr>
+            <td>Diploma</td>
+            <td>Narayani Model Secondary School</td>
+            <td>2081</td>
+        </tr>
+
+        <tr>
+            <td>Bachelor</td>
+            <td>Birendra Multiple Campus</td>
+            <td>Running</td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+    window.onload = function () {
+        alert("My Webpage is reloading are you okay with it?");
+
+        const dateTime = document.getElementById("datetime");
+
+        function updateDateTime() {
+            const now = new Date();
+
+            const date = now.toLocaleDateString();
+            const time = now.toLocaleTimeString();
+
+            dateTime.innerHTML =
+                "Date: " + date + "<br>" +
+                "Time: " + time;
+        }
+
+     
+        updateDateTime();
+
+        setInterval(updateDateTime, 1000);
+
+    
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 50) {
+                dateTime.style.opacity = "0";
+            } else {
+                dateTime.style.opacity = "1";
+            }
+        });
+    };
+</script>
+
+
+
+</body>
+</html>

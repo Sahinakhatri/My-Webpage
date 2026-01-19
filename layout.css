@@ -1,0 +1,17 @@
+.container {
+    width: 900px;
+    margin: 60px auto;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+.profile {
+    width: 300px;
+    text-align: center;
+}
+.info {
+    width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
