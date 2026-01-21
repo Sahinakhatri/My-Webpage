@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <link rel="stylesheet" href="design.css">
+
+    <style>
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .gender {
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #167c2c;
+        }
+
+        #passwordRequirements ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+   <form onsubmit="return validateForm()">
+
+        <h2>Registration Form</h2>
+
+        <label>Full Name</label>
+        <input type="text" name="fullname" id="fullname" onblur="checkName()" required>
+        <small id="nameError" style="color:red;"></small>
+
+        <label>Email</label>
+        <input type="email" name="email" id="email" onblur="checkEmail()" required>
+        <small id="emailError" style="color:red;"></small>
+
+        <label>Password</label>
+        <input type="password" name="password" id="password" 
+               onfocus="showRequirements()" 
+               onblur="hideRequirements()" 
+               oninput="checkPasswordRequirements()" required>
+        <small id="passwordError" style="color:red;"></small>
+
+        <div id="passwordRequirements" style="display:none;">
+            <p>Password must include:</p>
+            <ul>
+                <li id="length" style="color:red">At least 6 characters</li>
+                <li id="uppercase" style="color:red">At least 1 uppercase letter</li>
+                <li id="number" style="color:red">At least 1 number</li>
+                <li id="special" style="color:red">At least 1 special character (!@#$%^&*)</li>
+            </ul>
+        </div>
+
+        <label>Gender</label>
+        <div class="gender">
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Other"> I prefer not to say
+        </div>
+
+        <label>Course</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>BIT</option>
+            <option>BICTE</option>
+            <option>CSIT</option>
+            <option>BCA</option>
+        </select>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function checkName() {
+    let name = document.getElementById("fullname").value.trim();
+    let error = document.getElementById("nameError");
+    if (name === "") {
+        error.innerText = "Full Name is required";
+        return false;
+    } else {
+        error.innerText = "";
+        return true;
+    }
+}
+
+function checkEmail() {
+    let email = document.getElementById("email").value;
+    let error = document.getElementById("emailError");
+    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!pattern.test(email)) {
+        error.innerText = "Invalid email format";
+        return false;
+    } else {
+        error.innerText = "";
+        return true;
+    }
+}
+
+function showRequirements() {
+    document.getElementById("passwordRequirements").style.display = "block";
+}
+function hideRequirements() {
+    document.getElementById("passwordRequirements").style.display = "none";
+}
+function checkPasswordRequirements() {
+    let password = document.getElementById("password").value;
+
+    document.getElementById("length").style.color = password.length >= 6 ? "green" : "red";
+    document.getElementById("uppercase").style.color = /[A-Z]/.test(password) ? "green" : "red";
+    document.getElementById("number").style.color = /\d/.test(password) ? "green" : "red";
+    document.getElementById("special").style.color = /[!@#$%^&*]/.test(password) ? "green" : "red";
+
+    let passwordError = document.getElementById("passwordError");
+    if(password.length < 6 || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[!@#$%^&*]/.test(password)) {
+        passwordError.innerText = "Password does not meet all requirements";
+        return false;
+    } else {
+        passwordError.innerText = "";
+        return true;
+    }
+}
+
+function validateForm() {
+    let nameValid = checkName();
+    let emailValid = checkEmail();
+    let passwordValid = checkPasswordRequirements();
+    let course = document.getElementById("course").value;
+    let genderChecked = document.querySelector('input[name="gender"]:checked');
+
+    if (!nameValid || !emailValid || !passwordValid) {
+        return false;
+    }
+
+    if(course === "") {
+        alert("Please select a course");
+        return false;
+    }
+
+    if(!genderChecked) {
+        alert("Please select a gender");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>

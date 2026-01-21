@@ -1,0 +1,12 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ebcfcf;
+    font-family: Arial, sans-serif;
+}
+
+/* Layout styling */
+.container {
+    width: 400px;
+    margin: 50px auto;
+}
