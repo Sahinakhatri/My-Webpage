@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Entry Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p id="currentDate" class="date-display"></p>
+
+
+<div class="container">
+
+    <div class="input-section">
+        <div class="row">
+            <label>Product:</label>
+            <input type="text" id="productName" onkeydown="handleEnter(event)">
+        </div>
+
+        <div class="row">
+            <label>Price:</label>
+            <input type="number" id="productPrice" onkeydown="handleEnter(event)">
+        </div>
+        <div class="row">
+    <button class="add-btn" onclick="addProduct()">Add</button>
+</div>
+
+    </div>
+
+    <h3>Product Table</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Product Price (Rs.)</th>
+            </tr>
+        </thead>
+
+        <tbody id="productTable"></tbody>
+
+        <tfoot>
+            <tr>
+                <th>Total</th>
+                <th id="totalPrice">0</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <button class="total-btn" onclick="calculateTotal()">Calculate Total</button>
+
+</div>
+
+<script>
+    const products = [];
+
+    function handleEnter(event) {
+        if (event.key === "Enter") {
+            addProduct();
+        }
+    }
+
+    function addProduct() {
+        const name = document.getElementById("productName").value.trim();
+        const price = document.getElementById("productPrice").value;
+
+        if (name === "" || price === "") {
+            alert("Please enter product name and price");
+            return;
+        }
+
+        products.push({
+            name: name,
+            price: Number(price)
+        });
+
+        document.getElementById("productName").value = "";
+        document.getElementById("productPrice").value = "";
+        document.getElementById("productName").focus();
+
+        displayProducts();
+    }
+
+    function displayProducts() {
+        const table = document.getElementById("productTable");
+        table.innerHTML = "";
+
+        for (let i = 0; i < products.length; i++) {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${products[i].name}</td>
+                <td>${products[i].price}</td>
+            `;
+            table.appendChild(row);
+        }
+    }
+
+    function calculateTotal() {
+        let total = 0;
+
+        for (let i = 0; i < products.length; i++) {
+            total += products[i].price;
+        }
+
+        document.getElementById("totalPrice").textContent = total;
+    }
+
+    const today = new Date();
+
+const options = {
+    weekday: "long",  
+    month: "short",   
+    day: "2-digit",   
+    year: "numeric"  
+};
+
+const formattedDate = today.toLocaleDateString("en-US", options); 
+const parts = formattedDate.split(" "); 
+const finalDate = `${parts[0]} ${parts[1]}-${parts[2].replace(",", "")}, ${parts[3]}`;
+document.getElementById("currentDate").textContent = "Date: " + finalDate;
+
+</script>
+
+</body>
+</html>
